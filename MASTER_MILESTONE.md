@@ -268,10 +268,10 @@
 
 **Evidence:** Not started.
 
-<!-- MILESTONE: AAG-005 | module: AetherAG | status: not_started | priority: P1 -->
+<!-- MILESTONE: AAG-005 | module: AetherAG | status: in_progress | priority: P1 -->
 #### AAG-005 — Security policy and disclosure process
 
-**Status:** not_started
+**Status:** in_progress
 **Priority:** P1
 **Dependencies:** None
 
@@ -282,12 +282,12 @@
 - Policy contains no personal secrets or non-public contact details.
 - Repository links to the policy where appropriate.
 
-**Evidence:** Not started.
+**Evidence:** Progress 2026-11-28 (not complete): private vulnerability reporting is enabled on the public repository and SECURITY.md in both repositories points to it (AetherAG PR #12, monorepo PR #26); an unreachable email contact was removed. Remaining: supported-versions and disclosure-timeline text, and a monitored email address once a production domain exists.
 
-<!-- MILESTONE: AAG-006 | module: AetherAG | status: not_started | priority: P1 -->
+<!-- MILESTONE: AAG-006 | module: AetherAG | status: in_progress | priority: P1 -->
 #### AAG-006 — Issuance endpoint load test
 
-**Status:** not_started
+**Status:** in_progress
 **Priority:** P1
 **Dependencies:** AAG-003, AAG-004
 
@@ -300,7 +300,15 @@
 - Target p99 is below 500 ms under the agreed baseline workload.
 - No test request includes valid production credentials.
 
-**Evidence:** Not started.
+##### Agreed baseline workload (approved 2026-11-28)
+- One issuance flow is the token request and the credential request for one seeded session.
+- Baseline: 5 issuance flows per second for 10 minutes.
+- Stress: ramp up to 4 times the baseline (20 flows per second).
+- Soak: 2 hours at the baseline rate.
+- Pass criteria: p99 latency below 500 ms and error rate below 1%. The baseline and soak runs must meet them; the stress run records the rate at which they are first exceeded.
+- The target must be a host listed in `LoadTests/config/staging-hosts.txt`.
+
+**Evidence:** Progress 2026-11-28 (not complete): the load-test runner accepts only local targets and allow-listed https staging hosts (AetherAG PRs #11 and #13, monorepo PRs #25 and #27); its guard test runs 22 checks with a fake k6, and no real k6 run has been recorded. Remaining: a staging environment and allow-listed host, a staging seeding path, a rate-limit configuration for the run, the baseline, stress and soak runs, and the report.
 
 <!-- MILESTONE: AAG-007 | module: AetherAG | status: not_started | priority: P1 -->
 #### AAG-007 — OID4VCI conformance validation
@@ -373,6 +381,61 @@
 - Non-production behavior and the testing default are unchanged.
 - A test covers the production rejection and the non-production acceptance.
 - The production container smoke test still passes.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-011 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-011 — Rate-limit behavior when Redis is unavailable
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** AAG-003, AAG-010
+
+##### Scope
+- Confirm and define how the OID4VCI rate limiter behaves when Redis is unreachable or returns errors.
+- In production, issuance fails closed instead of passing requests through unlimited.
+
+##### Acceptance criteria
+- The behavior is documented in `docs/rate-limit-acceptance.md`.
+- A test with an unavailable Redis shows the documented behavior on `/oid4vci/token` and `/oid4vci/credential`.
+- Responses do not leak internals.
+- Recovery after Redis returns is covered by a test.
+
+**Evidence:** Not started. Current behavior has not been confirmed against the code.
+
+<!-- MILESTONE: AAG-012 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-012 — KMS/HSM issuer signer
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** AAG-009
+
+##### Scope
+- Sign credentials through a key-management service or HSM so the private key never leaves the provider.
+
+##### Acceptance criteria
+- Signing is behind an abstraction with ES256 support and a fake signer for tests.
+- Provider access is limited to the service identity and documented.
+- Signing latency is measured against the AAG-006 target.
+- Tests cover provider errors and timeouts.
+
+**Evidence:** Not started. A provider has not been chosen.
+
+<!-- MILESTONE: AAG-013 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-013 — Multi-key issuer rotation
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** AAG-009
+
+##### Scope
+- Support more than one active issuer key with identifiers and validity windows; AAG-009 left rotation and multi-key publication out of scope.
+
+##### Acceptance criteria
+- Issued credentials identify the signing key.
+- Verification trusts the configured set of keys, with an overlap window during rotation.
+- A retired or compromised key is rejected.
+- Tests cover verification with the old key during overlap and rejection after retirement.
 
 **Evidence:** Not started.
 
