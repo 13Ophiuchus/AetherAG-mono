@@ -365,10 +365,10 @@
 
 **Evidence:** Completed 2026-11-27T13:58:17Z. Validated in CI (AetherAG PR #8, monorepo PR #21). JWTSigningKeyLocationTests: development default, configured path, blank path, production without a path, production with a missing file, production with an existing file, and a persistence round trip that checks the same key ID and public key and file mode 0600. The mailserver-docker-build smoke test starts the production image with a throwaway mounted key and receives a healthy response. Documented in docs/AetherAGMailServer.md and .env.example.
 
-<!-- MILESTONE: AAG-010 | module: AetherAG | status: not_started | priority: P1 -->
+<!-- MILESTONE: AAG-010 | module: AetherAG | status: done | priority: P1 -->
 #### AAG-010 — Refuse in-memory mode in production
 
-**Status:** not_started
+**Status:** done
 **Priority:** P1
 **Dependencies:** None
 
@@ -382,7 +382,7 @@
 - A test covers the production rejection and the non-production acceptance.
 - The production container smoke test still passes.
 
-**Evidence:** Not started.
+**Evidence:** Completed 2026-11-28T20:17:13Z. Validated in CI on Linux and macOS and in the production container smoke test (AetherAG PR #10, monorepo PR #24). EnvironmentConfigInMemoryTests: production rejects USE_IN_MEMORY_DB set to true or 1 with a clear error; production accepts false or unset and uses SQL; development honours the setting. Documented in docs/AetherAGMailServer.md.
 
 <!-- MILESTONE: AAG-011 | module: AetherAG | status: not_started | priority: P1 -->
 #### AAG-011 — Rate-limit behavior when Redis is unavailable
