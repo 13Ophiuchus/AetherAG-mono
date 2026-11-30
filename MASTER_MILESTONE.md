@@ -439,6 +439,26 @@
 
 **Evidence:** Not started.
 
+<!-- MILESTONE: AAG-014 | module: AetherAG | status: done | priority: P0 -->
+#### AAG-014 — Require authorization on privileged routes
+
+**Status:** done
+**Priority:** P0
+**Dependencies:** None
+
+##### Scope
+- Require a bearer token for credential-offer creation and credential revocation.
+
+##### Acceptance criteria
+- Both routes refuse requests that lack the configured token.
+- With no token configured, both routes refuse every request.
+- The token is compared in constant time and is never logged.
+- A token shorter than 32 characters stops startup.
+- Existing tests send the token, and new tests cover missing, wrong and correct tokens.
+- Operator documentation describes the variable.
+
+**Evidence:** Completed 2026-11-29T23:52:18Z. Validated in CI on Linux and macOS (AetherAG PR #14, monorepo PR #30). AdminAuthorizationTests: the middleware refuses every request when no token is configured; it accepts only the exact token; token resolution rejects tokens under 32 characters; credential-offer creation and revocation refuse a missing or wrong token and accept the right one. Documented in docs/AetherAGMailServer.md and .env.example.
+
 ## AetherAG Client and App Integration
 
 <!-- MILESTONE: APP-001 | module: AetherAG | status: not_started | priority: P1 -->
