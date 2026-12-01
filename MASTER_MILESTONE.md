@@ -459,6 +459,28 @@
 
 **Evidence:** Completed 2026-11-29T23:52:18Z. Validated in CI on Linux and macOS (AetherAG PR #14, monorepo PR #30). AdminAuthorizationTests: the middleware refuses every request when no token is configured; it accepts only the exact token; token resolution rejects tokens under 32 characters; credential-offer creation and revocation refuse a missing or wrong token and accept the right one. Documented in docs/AetherAGMailServer.md and .env.example.
 
+<!-- MILESTONE: AAG-015 | module: AetherAG | status: done | priority: P0 -->
+#### AAG-015 — Verification approval requires verified credentials
+
+**Status:** done
+**Priority:** P0
+**Dependencies:** None
+
+##### Scope
+- Require verified credentials to satisfy a presentation definition, bind presentations to the server-generated nonce, and sign request objects only for the server's own identity and response endpoint.
+
+##### Acceptance criteria
+- A presentation definition is satisfied only by verified, server-issued credentials that meet every descriptor.
+- A presentation with no credentials never satisfies a definition.
+- The presentation nonce must equal the server-generated nonce.
+- Request objects name the server as issuer and client, and the server's submit endpoint as the response endpoint.
+- Caller-supplied response endpoints and foreign client identifiers are refused.
+- A request with only required claims yields a request object.
+- The record lookup returns the status, not the stored record.
+- Status and submission updates apply only while a request is pending.
+
+**Evidence:** Completed 2026-12-01T01:04:50Z. Validated in CI on Linux and macOS (AetherAG PR #15, monorepo PR #32). VerificationHardeningTests: a presentation definition met by a verified credential is approved; a presentation with no credentials, a credential that fails a descriptor filter, and a presentation bound to the caller challenge instead of the server nonce are each rejected; request objects carry the server issuer DID, client_id and response endpoint; caller-supplied response_uri and foreign client_id are refused; a request with only required claims yields a request object; the record lookup returns the status only. Status and submission updates apply only while a request is pending.
+
 ## AetherAG Client and App Integration
 
 <!-- MILESTONE: APP-001 | module: AetherAG | status: not_started | priority: P1 -->
