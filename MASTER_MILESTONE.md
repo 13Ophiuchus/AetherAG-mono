@@ -481,6 +481,25 @@
 
 **Evidence:** Completed 2026-12-01T01:04:50Z. Validated in CI on Linux and macOS (AetherAG PR #15, monorepo PR #32). VerificationHardeningTests: a presentation definition met by a verified credential is approved; a presentation with no credentials, a credential that fails a descriptor filter, and a presentation bound to the caller challenge instead of the server nonce are each rejected; request objects carry the server issuer DID, client_id and response endpoint; caller-supplied response_uri and foreign client_id are refused; a request with only required claims yields a request object; the record lookup returns the status only. Status and submission updates apply only while a request is pending.
 
+<!-- MILESTONE: AAG-016 | module: AetherAG | status: done | priority: P0 -->
+#### AAG-016 — Admin-only verification requests and issuer key consistency
+
+**Status:** done
+**Priority:** P0
+**Dependencies:** None
+
+##### Scope
+- Require the admin bearer token to create verification requests, and refuse production start-up when the configured ES256 public key is not the public half of the issuer signing key.
+
+##### Acceptance criteria
+- Request creation refuses a missing or wrong token, and refuses every request when no token is configured.
+- The request-object, submission and status routes stay public.
+- Production start-up fails when the configured ES256 public key does not match the signing key; other environments are unaffected.
+- The container smoke test derives its ES256 public key from the throwaway signing key.
+- Operator documentation describes the token requirement and the key check.
+
+**Evidence:** Completed 2026-12-02T09:49:51Z. Validated in CI on Linux and macOS and in the container smoke test (AetherAG PR #16, monorepo PR #34). VerificationHardeningTests: creation refuses a missing or wrong token; the existing verification tests send the admin token. StartupKeyConsistencyTests: production refuses a mismatched ES256 public key, accepts a matching one, and other environments tolerate a mismatch. The smoke test now derives its public key from the throwaway signing key. Documentation and .env.example are updated.
+
 ## AetherAG Client and App Integration
 
 <!-- MILESTONE: APP-001 | module: AetherAG | status: not_started | priority: P1 -->
