@@ -500,6 +500,94 @@
 
 **Evidence:** Completed 2026-12-02T09:49:51Z. Validated in CI on Linux and macOS and in the container smoke test (AetherAG PR #16, monorepo PR #34). VerificationHardeningTests: creation refuses a missing or wrong token; the existing verification tests send the admin token. StartupKeyConsistencyTests: production refuses a mismatched ES256 public key, accepts a matching one, and other environments tolerate a mismatch. The smoke test now derives its public key from the throwaway signing key. Documentation and .env.example are updated.
 
+<!-- MILESTONE: AAG-017 | module: AetherAG | status: done | priority: P0 -->
+#### AAG-017 — Fail-closed attestation and dev-route gating
+
+**Status:** done
+**Priority:** P0
+**Dependencies:** None
+
+##### Scope
+- Reject every device attestation by default and never mount development routes in production, so a caller cannot obtain an issuer-signed credential without a valid access token.
+
+##### Acceptance criteria
+- The credential endpoint refuses an attestation-only request that carries an invalid access token.
+- The passthrough verifier is used only when explicitly enabled outside production.
+- Development routes are mounted only when explicitly enabled and never in production.
+- Operator documentation and .env.example describe both flags.
+
+**Evidence:** Completed 2026-12-03T14:31:23Z. Validated in CI on Linux and macOS and in the container smoke test (AetherAG PR #17, monorepo PR #36). AttestationFailClosedTests: the rejecting verifier refuses any attestation, the credential endpoint returns 401 for an attestation-only request with an invalid token, and the dev seed route is not mounted by default. README, the operator guide and .env.example are updated.
+
+<!-- MILESTONE: AAG-018 | module: AetherAG | status: not_started | priority: P0 -->
+#### AAG-018 — Atomic issuance redemption and credential record integrity
+
+**Status:** not_started
+**Priority:** P0
+**Dependencies:** None
+
+##### Scope
+- Make pre-authorized code redemption and c_nonce consumption atomic, validate the credential format before saving a record, and correct the credential status URL.
+- Include credentialStatus in the signed credential.
+
+##### Acceptance criteria
+- Two concurrent redemptions of one code yield exactly one access token.
+- Two concurrent credential requests with one nonce yield exactly one credential.
+- An unsupported format saves no credential record.
+- The status URL resolves to the issued credential and appears in the signed credential.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-019 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-019 — Holder-bound offers with transaction code
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Offer creation takes the holder email; the holder DID is bound from the proof presented at redemption.
+- The holder receives a one-time link by email and a transaction code with an attempt limit.
+
+##### Acceptance criteria
+- An offer never names a fixed placeholder subject.
+- Redemption fails without the correct transaction code and locks out after the attempt limit.
+- The code check is atomic with redemption.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-020 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-020 — OpenID4VCI 1.0 alignment
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Add the nonce endpoint and credential_configuration_id, and stop returning c_nonce from the token endpoint.
+
+##### Acceptance criteria
+- Conformance behaviour is covered by tests.
+- Documentation states which version is implemented.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-021 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-021 — Rate-limit coverage and privacy
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Rate-limit the verification, request-object and Flow-binding routes, refuse production start-up when Redis is not configured, and stop storing or logging raw client addresses.
+
+##### Acceptance criteria
+- The covered routes return 429 beyond the configured limit.
+- Production start-up fails without Redis.
+- Rate-limit keys and logs contain no raw IP address.
+
+**Evidence:** Not started.
+
 ## AetherAG Client and App Integration
 
 <!-- MILESTONE: APP-001 | module: AetherAG | status: not_started | priority: P1 -->
