@@ -13,7 +13,7 @@ jobs:
           token: ${{ secrets.SUBMODULES_READ_TOKEN }}
           fetch-depth: 0
       - name: Build production image
-        run: docker build -f Dockerfile -t aetheragmailserver:ci .
+        run: docker build -f Containerfile -t aetheragmailserver:ci .
       - name: Smoke test container
         env:
           ISSUER_ED25519_PRIVATE_KEY_BASE64URL: ${{ secrets.CI_ISSUER_ED25519_PRIVATE_KEY_BASE64URL }}
