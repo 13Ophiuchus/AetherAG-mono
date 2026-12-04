@@ -13,7 +13,7 @@ Regenerate: python3 scripts/sync_milestones.py
 - Done: 2
 - In progress: 0
 - Blocked: 0
-- Not started: 4
+- Not started: 6
 
 ## Tasks
 
@@ -162,6 +162,55 @@ Regenerate: python3 scripts/sync_milestones.py
 - Unsupported chains/features are represented consistently.
 - Examples do not contain secrets or unsafe key-handling patterns.
 - Package builds and tests pass.
+
+**Evidence:** Not started.
+
+<!-- Source task: AGW-007 -->
+### AGW-007 — AGW-007 — Configurable fee engine with disclosure
+
+- **Status:** `not_started`
+- **Priority:** `P1`
+
+#### AGW-007 — Configurable fee engine with disclosure
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** GOV-002
+
+##### Scope
+- Add a fee schedule per chain and operation that is off by default, has a maximum cap, and takes its destination from environment-scoped configuration.
+- Return the exact fee in the transaction preview before signing.
+
+##### Acceptance criteria
+- With the schedule off, amounts and fees are unchanged from current behaviour.
+- With it on, the previewed fee equals the fee applied and the cap is enforced for every chain module.
+- Fee arithmetic uses safe decimal handling with tests for rounding, overflow, zero and dust amounts.
+- Fee destinations are never logged with key material.
+- swift test passes in AGWallet.
+
+**Evidence:** Not started.
+
+<!-- Source task: AGW-008 -->
+### AGW-008 — AGW-008 — Swap, staking and on-ramp partner integrations
+
+- **Status:** `not_started`
+- **Priority:** `P2`
+
+#### AGW-008 — Swap, staking and on-ramp partner integrations
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** AGW-007
+
+##### Scope
+- Integrate third-party swap aggregators, staking providers and fiat on/off-ramp partners through narrow protocols, each behind a feature flag that defaults to off.
+- Record partner fee or referral terms in configuration and in `docs/REVENUE_MODEL.md`.
+
+##### Acceptance criteria
+- Each integration can be disabled independently without affecting core wallet operations.
+- A flag cannot be enabled until the legal review recorded under GOV-002 covers that stream.
+- Mocked tests cover success, partner error, timeout and quote-expiry paths.
+- Users see the partner and the fee before confirming.
 
 **Evidence:** Not started.
 

@@ -189,6 +189,45 @@
 
 **Evidence:** Not started.
 
+<!-- MILESTONE: AGW-007 | module: AGWallet | status: not_started | priority: P1 -->
+#### AGW-007 — Configurable fee engine with disclosure
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** GOV-002
+
+##### Scope
+- Add a fee schedule per chain and operation that is off by default, has a maximum cap, and takes its destination from environment-scoped configuration.
+- Return the exact fee in the transaction preview before signing.
+
+##### Acceptance criteria
+- With the schedule off, amounts and fees are unchanged from current behaviour.
+- With it on, the previewed fee equals the fee applied and the cap is enforced for every chain module.
+- Fee arithmetic uses safe decimal handling with tests for rounding, overflow, zero and dust amounts.
+- Fee destinations are never logged with key material.
+- swift test passes in AGWallet.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AGW-008 | module: AGWallet | status: not_started | priority: P2 -->
+#### AGW-008 — Swap, staking and on-ramp partner integrations
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** AGW-007
+
+##### Scope
+- Integrate third-party swap aggregators, staking providers and fiat on/off-ramp partners through narrow protocols, each behind a feature flag that defaults to off.
+- Record partner fee or referral terms in configuration and in `docs/REVENUE_MODEL.md`.
+
+##### Acceptance criteria
+- Each integration can be disabled independently without affecting core wallet operations.
+- A flag cannot be enabled until the legal review recorded under GOV-002 covers that stream.
+- Mocked tests cover success, partner error, timeout and quote-expiry paths.
+- Users see the partner and the fee before confirming.
+
+**Evidence:** Not started.
+
 ## AetherAG Server and Identity
 
 ### Presentation and Revocation
@@ -588,6 +627,100 @@
 
 **Evidence:** Not started.
 
+<!-- MILESTONE: AAG-022 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-022 — Usage metering for issuance and verification
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Count issuance, verification and status-lookup events per tenant using idempotent event identifiers.
+- Store counters and timestamps only, never credential bodies, JWTs, subject identifiers or raw client addresses.
+- Expose usage for a period through an admin-authorized route or command.
+
+##### Acceptance criteria
+- A repeated request with the same event identifier is counted once.
+- Rejected and failed requests are counted separately and are not billable.
+- Tests and a log-capture check show no credential body, token or raw IP address in meter records or logs.
+- Counts agree between the in-memory and SQL repositories, including a run against Postgres.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-023 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-023 — API keys, tenants and quotas
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** AAG-022
+
+##### Scope
+- Add a tenant model and hashed API keys with admin-controlled creation, rotation and revocation.
+- Attribute metered usage to a tenant and enforce per-tenant quotas alongside the existing rate limits.
+
+##### Acceptance criteria
+- Keys are stored only as hashes and are shown once at creation.
+- A revoked or unknown key is rejected with a standards-appropriate error that leaks no internals.
+- Over-quota requests return 429 with Retry-After and are not billed.
+- Production start-up fails when tenant mode is enabled without SQL-backed key storage.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-024 | module: AetherAG | status: not_started | priority: P2 -->
+#### AAG-024 — Pricing configuration and invoice-line export
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** AAG-022
+
+##### Scope
+- Load price tiers from environment-scoped configuration, not source code.
+- Export per-tenant invoice lines for a period as a file. This task does not process payments or store card data.
+
+##### Acceptance criteria
+- Changing a price needs configuration only; tests cover tier boundaries and rounding.
+- The export contains tenant identifier, event counts, unit prices and totals only.
+- The same period always produces the same totals.
+- Configuration and fixtures contain no real customer data or production endpoints.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-025 | module: AetherAG | status: not_started | priority: P2 -->
+#### AAG-025 — Enterprise entitlements and hosted-edition plan
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** AAG-023
+
+##### Scope
+- Define entitlements per tier (volume, support, service level, features) and enforce the technical ones in code.
+- Write the hosted-edition plan covering tenant isolation, key custody per tenant, backups and operational ownership.
+
+##### Acceptance criteria
+- Tier entitlements are configuration-driven and tested for allowed and denied cases.
+- The hosted-edition plan names the owners of key custody, data isolation and incident response.
+- No issuer key material is shared between tenants.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-026 | module: AetherAG | status: not_started | priority: P2 -->
+#### AAG-026 — Mail product plans and verified-sender credentials
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** GOV-002
+
+##### Scope
+- Decide whether the mail product is sold as mailbox plans, as verified-sender credentials for organisations, or both, and record the decision.
+- Draft plan limits and the verified-sender credential type, reusing AetherAG issuance and verification.
+
+##### Acceptance criteria
+- The decision, the buyer and the price basis are recorded in `docs/REVENUE_MODEL.md`.
+- If verified-sender credentials are chosen, the issuance and verification flow is specified and no sender is shown as verified without a credential check.
+- A privacy review confirms that message content is never used for metering or billing.
+
+**Evidence:** Not started.
+
 ## AetherAG Client and App Integration
 
 <!-- MILESTONE: APP-001 | module: AetherAG | status: not_started | priority: P1 -->
@@ -660,6 +793,24 @@
 
 **Evidence:** Not started.
 
+<!-- MILESTONE: APP-005 | module: AetherAG | status: not_started | priority: P1 -->
+#### APP-005 — Fee and partner disclosure UI
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** AGW-007, APP-004
+
+##### Scope
+- Show the fee, partner name and net amount on the send, swap, staking and ramp confirmation screens.
+- Add a settings view listing the fee types that are active.
+
+##### Acceptance criteria
+- Confirmation screens show the fee and the recipient amount before signing.
+- Fee rows support Dynamic Type and VoiceOver.
+- View-model tests cover fee-present, fee-zero and fee-error states.
+
+**Evidence:** Not started.
+
 ## AetherShared
 
 <!-- MILESTONE: SHD-001 | module: AetherShared | status: in_progress | priority: P2 -->
@@ -719,3 +870,23 @@
 - Module milestone files contain generated headers and are not manually edited.
 
 **Evidence:** Completed 2026-11-09T23:53:45Z. Validated against integration commit 3eb46d4f73dd66c658dcc84e5aba430a6a313001. All nine expected post-merge workflows succeeded. Milestone Governance run 42689953148 passed completion-tool regression tests, generated-view validation, and main-branch synchronization. Discovery run 42689953037 produced retained artifact 13706127925; reviewed JSON matched all 20 canonical tasks and seven module entries, and timestamped/current JSON and Markdown matched. Local sync --check, supported generated-header checks, and discover_state.py JSON/Markdown generation passed on a matching source tree. Local discovery used a partially populated dependency checkout; complete module inventory was verified from CI. Acceptance review recorded 2026-11-09.
+
+<!-- MILESTONE: GOV-002 | module: root | status: not_started | priority: P1 -->
+#### GOV-002 — Revenue model decision record and legal gate
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Record which revenue streams are live, planned or rejected for AetherAG, AGWallet and the mail product in `docs/REVENUE_MODEL.md`.
+- Choose the repository licence and the licensing model for enterprise tiers.
+- Record a legal-review outcome per stream and jurisdiction before any fee is charged.
+
+##### Acceptance criteria
+- Every stream has an owner, a buyer, a status and a go-live gate.
+- A licence is added to the repositories and matches the stated licensing model.
+- No stream is marked live without a recorded legal-review outcome.
+- Revenue projections are reconciled with what the code can actually collect.
+
+**Evidence:** Not started.

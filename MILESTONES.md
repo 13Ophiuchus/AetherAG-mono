@@ -13,7 +13,7 @@ Regenerate: python3 scripts/sync_milestones.py
 - Done: 1
 - In progress: 0
 - Blocked: 0
-- Not started: 0
+- Not started: 1
 
 ## Tasks
 
@@ -39,3 +39,28 @@ Regenerate: python3 scripts/sync_milestones.py
 - Module milestone files contain generated headers and are not manually edited.
 
 **Evidence:** Completed 2026-11-09T23:53:45Z. Validated against integration commit 3eb46d4f73dd66c658dcc84e5aba430a6a313001. All nine expected post-merge workflows succeeded. Milestone Governance run 42689953148 passed completion-tool regression tests, generated-view validation, and main-branch synchronization. Discovery run 42689953037 produced retained artifact 13706127925; reviewed JSON matched all 20 canonical tasks and seven module entries, and timestamped/current JSON and Markdown matched. Local sync --check, supported generated-header checks, and discover_state.py JSON/Markdown generation passed on a matching source tree. Local discovery used a partially populated dependency checkout; complete module inventory was verified from CI. Acceptance review recorded 2026-11-09.
+
+<!-- Source task: GOV-002 -->
+### GOV-002 — GOV-002 — Revenue model decision record and legal gate
+
+- **Status:** `not_started`
+- **Priority:** `P1`
+
+#### GOV-002 — Revenue model decision record and legal gate
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Record which revenue streams are live, planned or rejected for AetherAG, AGWallet and the mail product in `docs/REVENUE_MODEL.md`.
+- Choose the repository licence and the licensing model for enterprise tiers.
+- Record a legal-review outcome per stream and jurisdiction before any fee is charged.
+
+##### Acceptance criteria
+- Every stream has an owner, a buyer, a status and a go-live gate.
+- A licence is added to the repositories and matches the stated licensing model.
+- No stream is marked live without a recorded legal-review outcome.
+- Revenue projections are reconciled with what the code can actually collect.
+
+**Evidence:** Not started.
