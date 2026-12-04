@@ -138,6 +138,7 @@ jobs:
         with:
           name: agwallet-test-results
           include-hidden-files: true
+          if-no-files-found: error
           path: AGWallet/.test-results/*.xml
           retention-days: 14
 
@@ -310,6 +311,7 @@ jobs:
         with:
           name: aether-linux-test-results
           include-hidden-files: true
+          if-no-files-found: error
           path: AetherAG/.test-results/*.xml
           retention-days: 14
 
@@ -529,6 +531,7 @@ jobs:
         with:
           name: aether-macos-test-results
           include-hidden-files: true
+          if-no-files-found: error
           path: AetherAG/.test-results/*.xml
           retention-days: 14
 
