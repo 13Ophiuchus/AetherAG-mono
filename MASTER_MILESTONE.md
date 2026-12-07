@@ -363,6 +363,7 @@
 - Tool/version and test environment are recorded.
 - Failures are triaged into fixed, accepted limitation, or follow-up task.
 - Sensitive test outputs are not committed.
+- A scripted end-to-end flow covering offer, metadata, token, credential and presentation runs in CI and fails when identifiers or advertised capabilities disagree.
 
 **Evidence:** Not started.
 
@@ -475,6 +476,7 @@
 - Verification trusts the configured set of keys, with an overlap window during rotation.
 - A retired or compromised key is rejected.
 - Tests cover verification with the old key during overlap and rejection after retirement.
+- The JWKS publishes the current key and every retired key still needed to verify unexpired credentials.
 
 **Evidence:** Not started.
 
@@ -591,6 +593,9 @@
 - An offer never names a fixed placeholder subject.
 - Redemption fails without the correct transaction code and locks out after the attempt limit.
 - The code check is atomic with redemption.
+- No code path, including the attestation path, issues a credential with a placeholder subject DID or email; issuance without a bound session is refused.
+- The credential's subject DID is derived from, or checked against, the key in the holder's proof of possession, and the proof's session is the session of the access token.
+- A proof signed by a key that does not match the session's subject is refused with 401, and a test proves it.
 
 **Evidence:** Not started.
 
@@ -607,6 +612,9 @@
 ##### Acceptance criteria
 - Conformance behaviour is covered by tests.
 - Documentation states which version is implemented.
+- One HTTPS credential issuer identifier is used in offers, metadata and proof audience checks.
+- Offers and metadata use the same credential configuration ID, and a requested credential identifier is validated against the supported set so a caller cannot choose the credential type.
+- Metadata advertises only supported signing algorithms and binding methods, and declares proof types and the credential definition.
 
 **Evidence:** Not started.
 
@@ -624,6 +632,7 @@
 - The covered routes return 429 beyond the configured limit.
 - Production start-up fails without Redis.
 - Rate-limit keys and logs contain no raw IP address.
+- The trusted-proxy count is set explicitly for each deployment and documented, and a test shows client identity resolves correctly behind one proxy.
 
 **Evidence:** Not started.
 
@@ -718,6 +727,82 @@
 - The decision, the buyer and the price basis are recorded in `docs/REVENUE_MODEL.md`.
 - If verified-sender credentials are chosen, the issuance and verification flow is specified and no sender is shown as verified without a credential check.
 - A privacy review confirms that message content is never used for metering or billing.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-027 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-027 — Bounded verification retries and presentation audience
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Stop rejecting a pending verification request on its first failed submission; allow a small number of attempts within the request lifetime.
+- Expect the presentation audience to match the request's client identifier.
+
+##### Acceptance criteria
+- A failing submission leaves the request pending until the attempt limit or expiry is reached.
+- Two concurrent submissions never turn an approved request into a rejected one.
+- A presentation addressed to the request's client identifier is accepted and any other audience is refused.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-028 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-028 — Issuer keys published consistently in the DID document
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Publish every key that signs credentials or request objects in the issuer's DID document, with key identifiers that match the kid values in signed tokens.
+- Remove the advertised inbox service endpoint or implement it.
+
+##### Acceptance criteria
+- A wallet can verify a credential and a request object using only keys resolved from the served DID document.
+- The DID document advertises no endpoint that returns 404.
+- A test verifies a signed request object against the served DID document.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-029 | module: AetherAG | status: not_started | priority: P2 -->
+#### AAG-029 — Remove dead issuer code and unsafe production defaults
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** None
+
+##### Scope
+- Remove code confirmed unreferenced, including the unused HS256 secret setting, unregistered middleware, unused controllers and boot files, and unused offer DTOs.
+- Refuse production start-up when known development secrets or placeholder values are configured.
+- Make the health check report database and Redis state, and tidy the Flow-binding route so it publishes one document with accurate proof labels.
+
+##### Acceptance criteria
+- The build and tests pass after the removals with no references left.
+- Production start-up fails for each listed placeholder value, with a test per value.
+- The readiness check fails when a dependency is down.
+- The Flow-binding route returns one document whose proof labels match how it is signed.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-030 | module: AetherAG | status: not_started | priority: P2 -->
+#### AAG-030 — CI checks for start-up and database atomicity
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** None
+
+##### Scope
+- Add a CI test that the server refuses to start in production mode without an explicit issuer signing key.
+- Run the SQL atomicity tests against a Postgres service in CI.
+- Generate the CI Ed25519 key per run and set a job timeout on the AGWallet workflow.
+
+##### Acceptance criteria
+- CI fails if production start-up succeeds without a key.
+- CI runs the tests gated by AETHERAG_SQL_TESTS=1 and reports them as run, not skipped.
+- No signing key is stored as a repository secret for CI.
+- The AGWallet workflow has an explicit job timeout.
 
 **Evidence:** Not started.
 
@@ -888,5 +973,24 @@
 - A licence is added to the repositories and matches the stated licensing model.
 - No stream is marked live without a recorded legal-review outcome.
 - Revenue projections are reconciled with what the code can actually collect.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: GOV-003 | module: root | status: not_started | priority: P0 -->
+#### GOV-003 — Issuer key custody and production key procedure
+
+**Status:** not_started
+**Priority:** P0
+**Dependencies:** None
+
+##### Scope
+- Record who holds each production secret (ES256 signing key, Ed25519 provider key, Flow issuer account key and mnemonic, admin token), the backup holder for each, and where production secrets are stored.
+- Write the rotation and loss-recovery procedures, including the PROD key-set procedure for the mainnet Flow account.
+
+##### Acceptance criteria
+- Every secret has a recorded owner and backup holder, with no secret values in the record.
+- The production secret store is chosen and documented.
+- Rotation and loss recovery have been rehearsed once on non-production keys.
+- The admin token has an owner and a rotation date.
 
 **Evidence:** Not started.

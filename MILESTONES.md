@@ -13,7 +13,7 @@ Regenerate: python3 scripts/sync_milestones.py
 - Done: 1
 - In progress: 0
 - Blocked: 0
-- Not started: 1
+- Not started: 2
 
 ## Tasks
 
@@ -62,5 +62,29 @@ Regenerate: python3 scripts/sync_milestones.py
 - A licence is added to the repositories and matches the stated licensing model.
 - No stream is marked live without a recorded legal-review outcome.
 - Revenue projections are reconciled with what the code can actually collect.
+
+**Evidence:** Not started.
+
+<!-- Source task: GOV-003 -->
+### GOV-003 — GOV-003 — Issuer key custody and production key procedure
+
+- **Status:** `not_started`
+- **Priority:** `P0`
+
+#### GOV-003 — Issuer key custody and production key procedure
+
+**Status:** not_started
+**Priority:** P0
+**Dependencies:** None
+
+##### Scope
+- Record who holds each production secret (ES256 signing key, Ed25519 provider key, Flow issuer account key and mnemonic, admin token), the backup holder for each, and where production secrets are stored.
+- Write the rotation and loss-recovery procedures, including the PROD key-set procedure for the mainnet Flow account.
+
+##### Acceptance criteria
+- Every secret has a recorded owner and backup holder, with no secret values in the record.
+- The production secret store is chosen and documented.
+- Rotation and loss recovery have been rehearsed once on non-production keys.
+- The admin token has an owner and a rotation date.
 
 **Evidence:** Not started.
