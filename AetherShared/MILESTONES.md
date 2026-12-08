@@ -18,12 +18,10 @@ Regenerate: python3 scripts/sync_milestones.py
 ## Tasks
 
 <!-- Source task: SHD-001 -->
-### SHD-001 — SHD-001 — Complete portable DTO and protocol migration inventory
+### SHD-001 — Complete portable DTO and protocol migration inventory
 
 - **Status:** `in_progress`
 - **Priority:** `P2`
-
-#### SHD-001 — Complete portable DTO and protocol migration inventory
 
 **Status:** in_progress
 **Priority:** P2

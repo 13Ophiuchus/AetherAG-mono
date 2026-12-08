@@ -72,6 +72,13 @@ def parse_tasks(master_text: str):
         raise ValueError(f"Duplicate task IDs: {', '.join(duplicate_ids)}")
     return tasks
 
+def _body_after_heading(task: dict) -> list[str]:
+    lines = task["body"].splitlines()[1:]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    return lines
+
+
 def render(module: str, tasks: list[dict]) -> str:
     totals = defaultdict(int)
     for task in tasks:
@@ -98,12 +105,12 @@ def render(module: str, tasks: list[dict]) -> str:
         lines.extend(
             [
                 f"<!-- Source task: {task['id']} -->",
-                f"### {task['id']} — {task['body'].splitlines()[0].replace('#### ', '')}",
+                task["body"].splitlines()[0].replace("#### ", "### ", 1),
                 "",
                 f"- **Status:** `{task['status']}`",
                 f"- **Priority:** `{task['priority']}`",
                 "",
-                *[line.rstrip() for line in task["body"].splitlines()],
+                *[line.rstrip() for line in _body_after_heading(task)],
                 "",
             ]
         )

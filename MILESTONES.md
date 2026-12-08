@@ -18,12 +18,10 @@ Regenerate: python3 scripts/sync_milestones.py
 ## Tasks
 
 <!-- Source task: GOV-001 -->
-### GOV-001 — GOV-001 — Consolidated milestone governance
+### GOV-001 — Consolidated milestone governance
 
 - **Status:** `done`
 - **Priority:** `P0`
-
-#### GOV-001 — Consolidated milestone governance
 
 **Status:** done
 **Priority:** P0
@@ -41,12 +39,10 @@ Regenerate: python3 scripts/sync_milestones.py
 **Evidence:** Completed 2026-11-09T23:53:45Z. Validated against integration commit 3eb46d4f73dd66c658dcc84e5aba430a6a313001. All nine expected post-merge workflows succeeded. Milestone Governance run 42689953148 passed completion-tool regression tests, generated-view validation, and main-branch synchronization. Discovery run 42689953037 produced retained artifact 13706127925; reviewed JSON matched all 20 canonical tasks and seven module entries, and timestamped/current JSON and Markdown matched. Local sync --check, supported generated-header checks, and discover_state.py JSON/Markdown generation passed on a matching source tree. Local discovery used a partially populated dependency checkout; complete module inventory was verified from CI. Acceptance review recorded 2026-11-09.
 
 <!-- Source task: GOV-002 -->
-### GOV-002 — GOV-002 — Revenue model decision record and legal gate
+### GOV-002 — Revenue model decision record and legal gate
 
 - **Status:** `not_started`
 - **Priority:** `P1`
-
-#### GOV-002 — Revenue model decision record and legal gate
 
 **Status:** not_started
 **Priority:** P1
@@ -66,12 +62,10 @@ Regenerate: python3 scripts/sync_milestones.py
 **Evidence:** Not started.
 
 <!-- Source task: GOV-003 -->
-### GOV-003 — GOV-003 — Issuer key custody and production key procedure
+### GOV-003 — Issuer key custody and production key procedure
 
 - **Status:** `not_started`
 - **Priority:** `P0`
-
-#### GOV-003 — Issuer key custody and production key procedure
 
 **Status:** not_started
 **Priority:** P0
