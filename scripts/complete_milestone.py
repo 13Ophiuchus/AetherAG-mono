@@ -30,6 +30,10 @@ def main() -> int:
         help="Allow modifying a working tree that already has changes.",
     )
     args = parser.parse_args()
+    evidence = args.evidence.strip()
+    if not evidence or re.search(r"[\r\n]", evidence):
+        print("Evidence must be a single non-empty line.", file=sys.stderr)
+        return 2
 
     if not MASTER.exists():
         print("MASTER_MILESTONE.md is missing.", file=sys.stderr)
@@ -55,7 +59,7 @@ def main() -> int:
 
     updated = text[:match.start("status")] + "done" + text[match.end("status"):]
     section_pattern = re.compile(
-        rf"(<!-- MILESTONE: {re.escape(args.task_id)} .*?-->.*?)(?=\n<!-- MILESTONE: |\Z)",
+        rf"(<!-- MILESTONE: {re.escape(args.task_id)} .*?-->.*?)(?=\n<!-- MILESTONE: |\n#{{1,2}} |\Z)",
         re.DOTALL,
     )
     section = section_pattern.search(updated)
@@ -64,7 +68,7 @@ def main() -> int:
         return 2
 
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    evidence_line = f"**Evidence:** Completed {timestamp}. {args.evidence}"
+    evidence_line = f"**Evidence:** Completed {timestamp}. {evidence}"
     section_text = section.group(1)
     visible_status = re.compile(r"^\*\*Status:\*\*[^\n]*$", re.MULTILINE)
     if len(visible_status.findall(section_text)) != 1:
@@ -73,14 +77,24 @@ def main() -> int:
             file=sys.stderr,
         )
         return 2
+    marker_status = match.group("status").strip()
+    visible_value = visible_status.findall(section_text)[0][len("**Status:**"):].strip()
+    if not already_done and visible_value != marker_status:
+        print(
+            f"Task {args.task_id}: marker status {marker_status!r} does not match "
+            f"visible status {visible_value!r}.",
+            file=sys.stderr,
+        )
+        return 2
     section_text = visible_status.sub("**Status:** done", section_text, count=1)
 
     if not already_done:
         if "**Evidence:**" in section_text:
             section_text = re.sub(
-                r"\*\*Evidence:\*\*.*",
+                r"^\*\*Evidence:\*\*[^\n]*$",
                 lambda _: evidence_line,
                 section_text,
+                flags=re.MULTILINE,
             )
         else:
             section_text = section_text.rstrip() + "\n\n" + evidence_line
