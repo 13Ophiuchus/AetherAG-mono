@@ -23,7 +23,6 @@ Regenerate: python3 scripts/sync_milestones.py
 - **Status:** `done`
 - **Priority:** `P0`
 
-
 **Status:** done
 **Priority:** P0
 **Dependencies:** None
@@ -47,7 +46,6 @@ Regenerate: python3 scripts/sync_milestones.py
 
 - **Status:** `done`
 - **Priority:** `P0`
-
 
 **Status:** done
 **Priority:** P0
@@ -74,7 +72,6 @@ Regenerate: python3 scripts/sync_milestones.py
 - **Status:** `not_started`
 - **Priority:** `P1`
 
-
 **Status:** not_started
 **Priority:** P1
 **Dependencies:** None
@@ -96,7 +93,6 @@ Regenerate: python3 scripts/sync_milestones.py
 
 - **Status:** `not_started`
 - **Priority:** `P1`
-
 
 **Status:** not_started
 **Priority:** P1
@@ -120,7 +116,6 @@ Regenerate: python3 scripts/sync_milestones.py
 - **Status:** `not_started`
 - **Priority:** `P1`
 
-
 **Status:** not_started
 **Priority:** P1
 **Dependencies:** None
@@ -143,7 +138,6 @@ Regenerate: python3 scripts/sync_milestones.py
 - **Status:** `not_started`
 - **Priority:** `P2`
 
-
 **Status:** not_started
 **Priority:** P2
 **Dependencies:** AGW-001, AGW-002
@@ -164,7 +158,6 @@ Regenerate: python3 scripts/sync_milestones.py
 
 - **Status:** `not_started`
 - **Priority:** `P1`
-
 
 **Status:** not_started
 **Priority:** P1
@@ -188,7 +181,6 @@ Regenerate: python3 scripts/sync_milestones.py
 
 - **Status:** `not_started`
 - **Priority:** `P2`
-
 
 **Status:** not_started
 **Priority:** P2

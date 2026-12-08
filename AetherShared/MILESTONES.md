@@ -23,7 +23,6 @@ Regenerate: python3 scripts/sync_milestones.py
 - **Status:** `in_progress`
 - **Priority:** `P2`
 
-
 **Status:** in_progress
 **Priority:** P2
 **Dependencies:** None
