@@ -59,7 +59,7 @@ def main() -> int:
 
     updated = text[:match.start("status")] + "done" + text[match.end("status"):]
     section_pattern = re.compile(
-        rf"(<!-- MILESTONE: {re.escape(args.task_id)} .*?-->.*?)(?=\n<!-- MILESTONE: |\n#{{1,2}} |\Z)",
+        rf"(<!-- MILESTONE: {re.escape(args.task_id)} .*?-->.*?)(?=\n<!-- MILESTONE: |\n#{{1,3}} |\Z)",
         re.DOTALL,
     )
     section = section_pattern.search(updated)
