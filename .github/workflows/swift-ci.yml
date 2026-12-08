@@ -204,6 +204,7 @@ jobs:
     env:
       DATABASE_URL: postgres://vapor_username:vapor_password@postgres:5432/vapor_database
       REDIS_URL: redis://redis:6379/15
+      AETHERAG_SQL_TESTS: "1"
 
     steps:
       - name: Checkout
