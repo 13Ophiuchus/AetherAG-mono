@@ -305,6 +305,29 @@ jobs:
             2>&1 | tee -a .test-results/aether-linux-raw.log
         continue-on-error: true
 
+      - name: Test SQL and Redis suites against loopback-forwarded services
+        id: aether_linux_sql_test
+        working-directory: AetherAG
+        shell: bash
+        run: |
+          set -euo pipefail
+          apt-get update -q
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends socat postgresql-client
+          export PGPASSWORD=vapor_password
+          if ! psql -h postgres -U vapor_username -d vapor_database -tAc "SELECT 1 FROM pg_database WHERE datname = 'aether_test'" | grep -q 1; then
+            psql -h postgres -U vapor_username -d vapor_database -c "CREATE DATABASE aether_test"
+          fi
+          socat TCP-LISTEN:55757,bind=127.0.0.1,fork,reuseaddr TCP:postgres:5432 &
+          socat TCP-LISTEN:55759,bind=127.0.0.1,fork,reuseaddr TCP:redis:6379 &
+          sleep 2
+          mkdir -p .test-results
+          DATABASE_URL="postgres://vapor_username:vapor_password@127.0.0.1:55757/aether_test" \
+          REDIS_URL="redis://127.0.0.1:55759" \
+          AETHERAG_SQL_TESTS=1 \
+          swift test --filter 'SQLVerificationFinalization|OID4VCIRateLimitMiddleware|IssuanceAtomicityTests' \
+            --xunit-output .test-results/aether-linux-sql.xml \
+            2>&1 | tee -a .test-results/aether-linux-raw.log
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
