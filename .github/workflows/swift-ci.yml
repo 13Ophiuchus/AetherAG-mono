@@ -50,7 +50,7 @@ jobs:
   # ─────────────────────────────────────────────────────────────────
   agwallet:
     name: AGWallet · Build & Test
-    runs-on: macos-15
+    runs-on: xcode-27
 
     permissions:
       checks: write
@@ -65,19 +65,10 @@ jobs:
           token: ${{ secrets.SUBMODULES_READ_TOKEN }}
           fetch-depth: 0
 
-      - name: Select Xcode
+      - name: Verify Swift 6.4 toolchain
         run: |
-          # Pin to Xcode 26.3 so CI uses a Swift 6.2-or-newer toolchain.
-          xcode_path="/Applications/Xcode_26.3.app"
-          if [ ! -d "$xcode_path" ]; then
-            echo "Required Xcode installation is unavailable: $xcode_path" >&2
-            for installed_xcode in /Applications/Xcode*; do
-              [ -e "$installed_xcode" ] || continue
-              printf '%s\n' "${installed_xcode##*/}"
-            done
-            exit 1
-          fi
-          sudo xcode-select -s "$xcode_path"
+          set -euo pipefail
+          xcodebuild -version
           swift_output="$(swift --version)"
           printf '%s\n' "$swift_output"
           swift_version="$(
@@ -93,11 +84,11 @@ jobs:
             exit 1
           fi
           printf 'Parsed Swift version: %s\n' "$swift_version"
-          if (( major < 6 || (major == 6 && minor < 2) )); then
-            echo "Swift 6.2 or later is required; found: $swift_version" >&2
+          if (( major != 6 || minor != 4 )); then
+            echo "Swift 6.4 is required; found: $swift_version" >&2
             exit 1
           fi
-          echo "Swift version guard passed."
+          echo "Swift 6.4 guard passed."
 
       - name: Cache SPM
         uses: actions/cache@v4
@@ -382,7 +373,7 @@ jobs:
   # ─────────────────────────────────────────────────────────────────
   aether-macos:
     name: AetherAG · macOS Build & Test
-    runs-on: macos-15
+    runs-on: xcode-27
     needs: agwallet
 
     permissions:
@@ -402,19 +393,10 @@ jobs:
           token: ${{ secrets.SUBMODULES_READ_TOKEN }}
           fetch-depth: 0
 
-      - name: Select Xcode
+      - name: Verify Swift 6.4 toolchain
         run: |
-          # Pin to Xcode 26.3 so CI uses a Swift 6.2-or-newer toolchain.
-          xcode_path="/Applications/Xcode_26.3.app"
-          if [ ! -d "$xcode_path" ]; then
-            echo "Required Xcode installation is unavailable: $xcode_path" >&2
-            for installed_xcode in /Applications/Xcode*; do
-              [ -e "$installed_xcode" ] || continue
-              printf '%s\n' "${installed_xcode##*/}"
-            done
-            exit 1
-          fi
-          sudo xcode-select -s "$xcode_path"
+          set -euo pipefail
+          xcodebuild -version
           swift_output="$(swift --version)"
           printf '%s\n' "$swift_output"
           swift_version="$(
@@ -430,11 +412,11 @@ jobs:
             exit 1
           fi
           printf 'Parsed Swift version: %s\n' "$swift_version"
-          if (( major < 6 || (major == 6 && minor < 2) )); then
-            echo "Swift 6.2 or later is required; found: $swift_version" >&2
+          if (( major != 6 || minor != 4 )); then
+            echo "Swift 6.4 is required; found: $swift_version" >&2
             exit 1
           fi
-          echo "Swift version guard passed."
+          echo "Swift 6.4 guard passed."
 
       - name: Cache SPM (macOS)
         uses: actions/cache@v4
