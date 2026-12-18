@@ -371,6 +371,137 @@ jobs:
   # ─────────────────────────────────────────────────────────────────
   # AetherAG — macOS (client + server, needs AGWallet green first)
   # ─────────────────────────────────────────────────────────────────
+  aether-linux-release:
+    name: AetherAG · Linux Release Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    container:
+      image: docker.io/library/swift@sha256:119ff7d833ea622851b459513333bb4bda5ebb32b7acd05dd05077d5b0383129
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: vapor_username
+          POSTGRES_PASSWORD: vapor_password
+          POSTGRES_DB: vapor_database
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgres://vapor_username:vapor_password@postgres:5432/vapor_database
+      REDIS_URL: redis://redis:6379/15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          token: ${{ secrets.SUBMODULES_READ_TOKEN }}
+          fetch-depth: 0
+
+      - name: Trust repo directory (git safe.directory)
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Cache SPM (Linux release)
+        uses: actions/cache@v4
+        with:
+          path: |
+            AetherAG/.build
+            ~/.cache/org.swift.swiftpm
+          key: spm-aether-linux-release-swift642-v1-${{ hashFiles('AetherAG/Package.resolved') }}
+          restore-keys: spm-aether-linux-release-swift642-v1-
+
+      - name: Linux pre-flight check
+        run: bash scripts/linux-preflight.sh
+
+      - name: Resolve dependencies
+        working-directory: AetherAG
+        run: swift package resolve
+
+      - name: Install service clients
+        shell: bash
+        run: |
+          set -euo pipefail
+          apt-get -o Acquire::Retries=3 update -q
+          DEBIAN_FRONTEND=noninteractive apt-get -o Acquire::Retries=3 install -y -q --no-install-recommends \
+            postgresql-client redis-tools socat
+
+      - name: Wait for Postgres and Redis
+        shell: bash
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 10); do
+            pg_isready -h postgres -U vapor_username -d vapor_database && break
+            echo "Waiting for postgres... $i/10"
+            sleep 3
+          done
+          pg_isready -h postgres -U vapor_username -d vapor_database
+          for i in $(seq 1 10); do
+            redis-cli -h redis -p 6379 ping && break
+            echo "Waiting for Redis... $i/10"
+            sleep 3
+          done
+          redis-cli -h redis -p 6379 ping
+
+      - name: Release tests (Linux-compatible suites)
+        working-directory: AetherAG
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .test-results
+          for suite in AetherAGMailSharedTests AetherAGMailServerTests FlowTests; do
+            swift test -c release -Xswiftc -enable-testing --filter "$suite" --parallel \
+              --xunit-output ".test-results/aether-linux-release-${suite}.xml" \
+              2>&1 | tee -a .test-results/aether-linux-release-raw.log
+          done
+
+      - name: Release tests (SQL and Redis suites via loopback-forwarded services)
+        working-directory: AetherAG
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PGPASSWORD=vapor_password
+          if ! psql -h postgres -U vapor_username -d vapor_database -tAc "SELECT 1 FROM pg_database WHERE datname = 'aether_test'" | grep -q 1; then
+            psql -h postgres -U vapor_username -d vapor_database -c "CREATE DATABASE aether_test"
+          fi
+          socat TCP-LISTEN:55757,bind=127.0.0.1,fork,reuseaddr TCP:postgres:5432 &
+          socat TCP-LISTEN:55759,bind=127.0.0.1,fork,reuseaddr TCP:redis:6379 &
+          sleep 2
+          mkdir -p .test-results
+          DATABASE_URL="postgres://vapor_username:vapor_password@127.0.0.1:55757/aether_test" \
+          REDIS_URL="redis://127.0.0.1:55759" \
+          AETHERAG_SQL_TESTS=1 \
+          swift test -c release -Xswiftc -enable-testing \
+            --filter 'SQLVerificationFinalization|OID4VCIRateLimitMiddleware|IssuanceAtomicityTests' \
+            --xunit-output .test-results/aether-linux-release-sql.xml \
+            2>&1 | tee -a .test-results/aether-linux-release-raw.log
+
+      - name: Upload release test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aether-linux-release-test-results
+          include-hidden-files: true
+          if-no-files-found: warn
+          path: |
+            AetherAG/.test-results/*.xml
+            AetherAG/.test-results/*.log
+          retention-days: 14
+
   aether-macos:
     name: AetherAG · macOS Build & Test
     runs-on: xcode-27
