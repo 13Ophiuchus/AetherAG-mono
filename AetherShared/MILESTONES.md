@@ -38,5 +38,3 @@ Regenerate: python3 scripts/sync_milestones.py
 - No duplicate DTO types remain in consumers.
 
 **Evidence:** Several DTOs/protocols remain planned for split or deferred migration.
-
-## Flow SDK Fork

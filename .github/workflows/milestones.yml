@@ -8,6 +8,7 @@ on:
       - 'scripts/sync_milestones.py'
       - 'scripts/complete_milestone.py'
       - 'scripts/tests/test_complete_milestone_status.py'
+      - 'scripts/tests/test_sync_milestone_validation.py'
       - '.github/workflows/milestones.yml'
   push:
     branches: [main, master]
@@ -17,6 +18,7 @@ on:
       - 'scripts/sync_milestones.py'
       - 'scripts/complete_milestone.py'
       - 'scripts/tests/test_complete_milestone_status.py'
+      - 'scripts/tests/test_sync_milestone_validation.py'
       - '.github/workflows/milestones.yml'
   workflow_dispatch:
 
@@ -43,7 +45,7 @@ jobs:
         run: |
           python3 -m unittest discover \
             -s scripts/tests \
-            -p 'test_complete_milestone_status.py' \
+            -p 'test_*milestone*.py' \
             -v
 
       - name: Validate generated milestone files
