@@ -12,7 +12,7 @@ MASTER = ROOT / "MASTER_MILESTONE.md"
 TASK_PATTERN = re.compile(
     r"<!-- MILESTONE: (?P<id>[A-Z0-9-]+) \| module: (?P<module>[^|]+) "
     r"\| status: (?P<status>[^|]+) \| priority: (?P<priority>[^ ]+) -->\n"
-    r"(?P<body>.*?)(?=\n<!-- MILESTONE: |\Z)",
+    r"(?P<body>.*?)(?=\n<!-- MILESTONE: |\n#{1,3} |\Z)",
     re.DOTALL,
 )
 ALLOWED_STATUS = {"not_started", "in_progress", "blocked", "done"}

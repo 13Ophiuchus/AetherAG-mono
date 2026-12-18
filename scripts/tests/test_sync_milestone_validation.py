@@ -46,6 +46,14 @@ class SyncMilestoneValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Malformed or unparsed milestone marker"):
             sync.parse_tasks(task() + "\n" + bad)
 
+    def test_task_body_stops_at_following_section_heading(self):
+        text = task() + "\n## Next Module\n\n### Subsection\n"
+        tasks = sync.parse_tasks(text)
+        self.assertEqual(len(tasks), 1)
+        self.assertNotIn("## Next Module", tasks[0]["body"])
+        self.assertNotIn("### Subsection", tasks[0]["body"])
+        self.assertNotIn("Next Module", sync.render("root", tasks))
+
 
 if __name__ == "__main__":
     unittest.main()

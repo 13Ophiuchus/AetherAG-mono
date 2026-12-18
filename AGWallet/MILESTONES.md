@@ -130,8 +130,6 @@ Regenerate: python3 scripts/sync_milestones.py
 
 **Evidence:** Not started.
 
-### Wallet Public API and Security
-
 <!-- Source task: AGW-006 -->
 ### AGW-006 — WalletCore API documentation and convenience audit
 
@@ -197,7 +195,3 @@ Regenerate: python3 scripts/sync_milestones.py
 - Users see the partner and the fee before confirming.
 
 **Evidence:** Not started.
-
-## AetherAG Server and Identity
-
-### Presentation and Revocation
