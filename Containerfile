@@ -1,4 +1,4 @@
-FROM swift:6.2-noble AS builder
+FROM docker.io/library/swift:6.4.2-noble@sha256:97b9d09f1e922ee794067ea8eec4874083c97d2d5027a6a409e398d82ebca016 AS builder
 WORKDIR /mono
 COPY AGWallet ./AGWallet
 COPY AetherShared ./AetherShared
@@ -13,6 +13,13 @@ COPY AetherAG/Sources ./Sources
 COPY AetherAG/Public ./Public
 COPY AetherAG/Tests ./Tests
 RUN swift build -c release --product AetherAGMailServerRun
+# Collect every SwiftPM resource bundle; Bundle.module on Linux looks for them beside the executable.
+RUN set -eux; \
+    mkdir -p /out/bundles; \
+    find .build -maxdepth 4 \( -name '*.resources' -o -name '*.bundle' \) -print; \
+    find .build/out/Products -maxdepth 2 -type d -path '*/Release-linux-*/*.bundle' -exec cp -R -t /out/bundles {} +; \
+    test -n "$(ls -A /out/bundles)"; \
+    ls -la /out/bundles
 FROM ubuntu:24.04
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends libssl3 libz-dev libsqlite3-0 ca-certificates curl \
@@ -20,6 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libssl3 libz-de
     && useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin aether
 COPY --from=builder /usr/lib/swift/linux /usr/lib/swift/linux
 COPY --from=builder /mono/AetherAG/.build/release/AetherAGMailServerRun ./AetherAGMailServerRun
+COPY --from=builder /out/bundles/ ./
 COPY --from=builder /mono/AetherAG/Public ./Public
 RUN mkdir -p /app/Resources
 USER 10001:10001

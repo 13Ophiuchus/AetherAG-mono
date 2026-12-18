@@ -93,8 +93,16 @@ jobs:
 
           docker run -d --name "$server" --network "$network" -p 8080:8080 -v "$key_dir/issuer.key:/run/secrets/issuer.key:ro" -e JWT_KEY_PATH=/run/secrets/issuer.key             -e ISSUER_BASE_URL=http://localhost:8080             -e FLOW_ISSUER_ADDRESS=0x0000000000000001             -e FLOW_ISSUER_PRIVATE_KEY="$flow_private_key"             -e FLOW_ISSUER_KEY_INDEX=0             -e FLOW_CHAIN_ID=testnet             -e JWT_HS256_SECRET="$jwt_secret"             -e ISSUER_ED25519_PRIVATE_KEY_BASE64URL="$ISSUER_ED25519_PRIVATE_KEY_BASE64URL"             -e ISSUER_ES256_PUBLIC_KEY_PEM_B64="$ISSUER_ES256_PUBLIC_KEY_PEM_B64"             -e DATABASE_URL="$database_url"             -e REDIS_URL="redis://${redis}:6379"             aetheragmailserver:ci
 
+          # Prove the runtime image carries the SwiftPM resource bundle and serves the well-known endpoints.
+          verify_runtime() {
+            docker exec "$server" test -d /app/AetherAG_AetherAGMailServer.bundle \
+              && curl --fail --silent --show-error http://127.0.0.1:8080/.well-known/openid-credential-issuer > /dev/null \
+              && curl --fail --silent --show-error http://127.0.0.1:8080/.well-known/jwks.json > /dev/null
+          }
+
           for attempt in $(seq 1 30); do
             if curl --fail --silent --show-error http://127.0.0.1:8080/health; then
+              verify_runtime || { docker logs "$server"; exit 1; }
               exit 0
             fi
             if [ "$(docker inspect -f '{{.State.Running}}' "$server" 2>/dev/null || true)" != "true" ]; then
