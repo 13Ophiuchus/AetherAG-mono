@@ -1,4 +1,4 @@
-FROM swift:6.2-noble AS builder
+FROM docker.io/library/swift:6.4.2-noble@sha256:97b9d09f1e922ee794067ea8eec4874083c97d2d5027a6a409e398d82ebca016 AS builder
 WORKDIR /mono
 COPY AGWallet ./AGWallet
 COPY AetherShared ./AetherShared
@@ -20,6 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libssl3 libz-de
     && useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin aether
 COPY --from=builder /usr/lib/swift/linux /usr/lib/swift/linux
 COPY --from=builder /mono/AetherAG/.build/release/AetherAGMailServerRun ./AetherAGMailServerRun
+COPY --from=builder /mono/AetherAG/.build/release/AetherAG_AetherAGMailServer.resources ./AetherAG_AetherAGMailServer.resources
 COPY --from=builder /mono/AetherAG/Public ./Public
 RUN mkdir -p /app/Resources
 USER 10001:10001
