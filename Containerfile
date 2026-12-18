@@ -17,7 +17,7 @@ RUN swift build -c release --product AetherAGMailServerRun
 RUN set -eux; \
     mkdir -p /out/bundles; \
     find .build -maxdepth 4 \( -name '*.resources' -o -name '*.bundle' \) -print; \
-    cp -R .build/release/*.resources /out/bundles/; \
+    find .build/out/Products -maxdepth 2 -type d -path '*/Release-linux-*/*.bundle' -exec cp -R -t /out/bundles {} +; \
     test -n "$(ls -A /out/bundles)"; \
     ls -la /out/bundles
 FROM ubuntu:24.04
