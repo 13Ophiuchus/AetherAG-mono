@@ -97,8 +97,8 @@ jobs:
             AGWallet/.build
             ~/.cache/org.swift.swiftpm
             ~/Library/Caches/org.swift.swiftpm
-          key: spm-agwallet-${{ runner.os }}-v3-${{ hashFiles('AGWallet/Package.resolved') }}
-          restore-keys: spm-agwallet-${{ runner.os }}-v3-
+          key: spm-agwallet-${{ runner.os }}-v4-${{ hashFiles('AGWallet/Package.resolved') }}
+          restore-keys: spm-agwallet-${{ runner.os }}-v4-
 
       - name: Resolve dependencies
         working-directory: AGWallet
@@ -121,6 +121,19 @@ jobs:
           swift test --parallel \
             --xunit-output .test-results/agwallet.xml \
             2>&1 | tee .test-results/agwallet-raw.log
+        continue-on-error: true
+
+      - name: Release tests (AGWallet)
+        id: agwallet_release_test
+        working-directory: AGWallet
+        shell: bash
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          mkdir -p .test-results
+          swift test -c release -Xswiftc -enable-testing --parallel \
+            --xunit-output .test-results/agwallet-release.xml \
+            2>&1 | tee .test-results/agwallet-release-raw.log
         continue-on-error: true
 
       - name: Upload test results
@@ -154,7 +167,7 @@ jobs:
             --group 'agwallet:agwallet*.xml'
 
       - name: Fail job if tests failed
-        if: always() && steps.agwallet_test.outcome == 'failure'
+        if: always() && (steps.agwallet_test.outcome == 'failure' || steps.agwallet_release_test.outcome == 'failure')
         run: exit 1
 
   # ─────────────────────────────────────────────────────────────────
@@ -555,8 +568,8 @@ jobs:
           path: |
             AetherAG/.build
             ~/Library/Caches/org.swift.swiftpm
-          key: spm-aether-macos-${{ runner.os }}-v3-${{ hashFiles('AetherAG/Package.resolved') }}
-          restore-keys: spm-aether-macos-${{ runner.os }}-v3-
+          key: spm-aether-macos-${{ runner.os }}-v4-${{ hashFiles('AetherAG/Package.resolved') }}
+          restore-keys: spm-aether-macos-${{ runner.os }}-v4-
 
       - name: Start isolated macOS test services
         shell: bash
@@ -661,6 +674,19 @@ jobs:
             2>&1 | tee .test-results/aether-macos-raw.log
         continue-on-error: true
 
+      - name: Release tests (XUnit output)
+        id: aether_macos_release_test
+        working-directory: AetherAG
+        shell: bash
+        timeout-minutes: 40
+        run: |
+          set -euo pipefail
+          mkdir -p .test-results
+          swift test -c release -Xswiftc -enable-testing --parallel \
+            --xunit-output .test-results/aether-macos-release.xml \
+            2>&1 | tee .test-results/aether-macos-release-raw.log
+        continue-on-error: true
+
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@v4
@@ -692,7 +718,7 @@ jobs:
             --group 'macos:aether-macos*.xml'
 
       - name: Fail job if tests failed
-        if: always() && steps.aether_macos_test.outcome == 'failure'
+        if: always() && (steps.aether_macos_test.outcome == 'failure' || steps.aether_macos_release_test.outcome == 'failure')
         run: exit 1
 
       - name: Stop isolated macOS test services
