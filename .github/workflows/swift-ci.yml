@@ -167,7 +167,11 @@ jobs:
             --group 'agwallet:agwallet*.xml'
 
       - name: Fail job if tests failed
-        if: always() && (steps.agwallet_test.outcome == 'failure' || steps.agwallet_release_test.outcome == 'failure')
+        if: always() && steps.agwallet_test.outcome == 'failure'
+        run: exit 1
+
+      - name: Fail job if release tests failed
+        if: always() && steps.agwallet_release_test.outcome == 'failure'
         run: exit 1
 
   # ─────────────────────────────────────────────────────────────────
@@ -718,7 +722,11 @@ jobs:
             --group 'macos:aether-macos*.xml'
 
       - name: Fail job if tests failed
-        if: always() && (steps.aether_macos_test.outcome == 'failure' || steps.aether_macos_release_test.outcome == 'failure')
+        if: always() && steps.aether_macos_test.outcome == 'failure'
+        run: exit 1
+
+      - name: Fail job if release tests failed
+        if: always() && steps.aether_macos_release_test.outcome == 'failure'
         run: exit 1
 
       - name: Stop isolated macOS test services
