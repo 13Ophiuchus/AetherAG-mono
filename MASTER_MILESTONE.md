@@ -859,6 +859,142 @@
 
 **Evidence:** Not started.
 
+<!-- MILESTONE: AAG-034 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-034 — Decide the agid.email host layout and issuer identity
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Choose hosts before first production issuance: id.agid.email (OID4VCI issuer, OID4VP verifier, JWKS, did:web, credentialStatus), api.agid.email, mail.agid.email, and a separate staging issuer with its own keys and DID.
+- Keep 3nygma.com as a separate trust domain that shares no issuer keys or DIDs.
+- Plan DNS: MX, SPF, DKIM, DMARC, CAA, DNSSEC, registrar lock, and deny-all SPF on non-sending subdomains.
+
+##### Acceptance criteria
+- The decision is documented in docs/ and the issuer URL, status URL and DID are set from configuration, not hard-coded.
+- did:web resolves over valid TLS at the chosen host.
+- SPF, DKIM and DMARC pass for a test message sent as the chosen address, and no issued credential embeds a provisional host.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-035 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-035 — Salted hash anchoring format
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** AAG-034
+
+##### Scope
+- Specify the digest anchored on Flow: salted SHA-256 or SHA3-256 of a credential or mail artifact, with no recipient, peer or content on-chain.
+- Store salts off-chain with the issuance record.
+
+##### Acceptance criteria
+- The format is documented and covered by unit tests, including a case showing that unsalted guessing does not match.
+- No personal identifiers appear in any anchored value or event.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-036 | module: AetherAG | status: not_started | priority: P2 -->
+#### AAG-036 — Merkle-batched credential anchors
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** AAG-035, AAG-033
+
+##### Scope
+- Anchor many pending credentials under one Merkle root per interval and issue an inclusion proof per credential.
+- Reduce the first-sweep burst of Flow API calls after deployment.
+
+##### Acceptance criteria
+- A verifier test validates inclusion proofs and rejects a tampered proof.
+- Batch size and interval are configurable and bounded; the poll job stays idempotent across restarts.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-037 | module: AetherAG | status: not_started | priority: P2 -->
+#### AAG-037 — Issuer key epoch binding
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** AAG-012
+
+##### Scope
+- Bind credentials and presentations to an issuer key epoch or kid so a revoked epoch is rejected after rotation.
+- Do not use a single global epoch that invalidates every session at once.
+
+##### Acceptance criteria
+- A test rejects a credential signed under a revoked epoch and accepts one under the current epoch.
+- JWKS publishes retired keys for the documented verification window.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-038 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-038 — Sponsor-account quotas and spend cap
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Add per-user quotas and a daily spend cap on the gas-sponsoring Flow account.
+- Keep the sponsor key in KMS or an HSM and alert on quota breaches.
+
+##### Acceptance criteria
+- A test shows a user over quota is refused without sponsor spend.
+- The spend cap halts sponsored transactions and emits an audit event, with no key material in logs.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-039 | module: AetherAG | status: not_started | priority: P2 -->
+#### AAG-039 — Compromise response runbook with safe automation
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** AAG-012
+
+##### Scope
+- Define contain, rotate, re-establish and audit steps for issuer keys and credential revocation.
+- Automation may flag and pause; revoking requires an authenticated action, so an attacker cannot force a revocation.
+
+##### Acceptance criteria
+- The runbook is in docs/ and every step emits an audit event.
+- A test shows repeated failed attempts do not revoke a victim credential automatically.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-040 | module: AetherAG | status: not_started | priority: P3 -->
+#### AAG-040 — Root-key backup with Shamir splitting
+
+**Status:** not_started
+**Priority:** P3
+**Dependencies:** AAG-012
+
+##### Scope
+- Record a decision on splitting a root key backup with a vetted library, shares held off-chain, signing kept in KMS or the Secure Enclave.
+
+##### Acceptance criteria
+- A decision record exists and a restore drill succeeds in a non-production environment.
+- No share or key material is committed or logged.
+
+**Evidence:** Not started.
+
+<!-- MILESTONE: AAG-041 | module: AetherAG | status: not_started | priority: P2 -->
+#### AAG-041 — Nonce and revocation retention tests
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** None
+
+##### Scope
+- Prove used nonces are unique by database constraint and pruned only by expiry, and that revocation and status records are never pruned.
+
+##### Acceptance criteria
+- Tests fail if a prune job removes a revocation record.
+- A duplicate nonce insert is rejected by the database.
+
+**Evidence:** Not started.
+
 ## AetherAG Client and App Integration
 
 <!-- MILESTONE: APP-001 | module: AetherAG | status: not_started | priority: P1 -->
