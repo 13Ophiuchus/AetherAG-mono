@@ -806,6 +806,59 @@
 
 **Evidence:** Not started.
 
+<!-- MILESTONE: AAG-031 | module: AetherAG | status: done | priority: P1 -->
+#### AAG-031 — Register the Flow transaction poll job with its scheduler
+
+**Status:** done
+**Priority:** P1
+**Dependencies:** None
+
+##### Scope
+- Register `PollFlowTransactionStatusJob` and its scheduler together in `configureQueues`, only when the Flow service is configured.
+- Add a non-crashing `serverFlowTransactionServiceIfConfigured` accessor.
+- Fail CI when a queue job is dispatched but never registered with `queues.add`.
+
+##### Acceptance criteria
+- Scheduled polls no longer dispatch a job that no worker can run.
+- The accessor returns nil before Flow is configured; covered by a unit test.
+- `scripts/check_queue_job_registration.py` and its tests run in Production Guardrails and pass.
+
+**Evidence:** Completed 2026-12-21T03:54:02Z. Merged AetherAG PR #31 (64968b2) and AetherAG-mono PR #65 (4c754cd). swift test --filter QueueSmoke: 2 tests passed. scripts/tests: 49 tests passed; check_queue_job_registration.py reports every dispatched job registered.
+
+<!-- MILESTONE: AAG-032 | module: AetherAG | status: not_started | priority: P2 -->
+#### AAG-032 — Test Flow poll job registration under a configured Flow runtime
+
+**Status:** not_started
+**Priority:** P2
+**Dependencies:** AAG-031
+
+##### Scope
+- Add a `configureQueues` test that configures the Flow runtime and asserts the poll job and scheduler are registered.
+
+##### Acceptance criteria
+- The test fails if the `queues.add` registration for the poll job is removed.
+- The test runs in the AetherAGMailServer test target without a live Flow network.
+
+**Evidence:** Not started. The current QueueSmoke tests do not verify registration.
+
+<!-- MILESTONE: AAG-033 | module: AetherAG | status: not_started | priority: P1 -->
+#### AAG-033 — Verify pending anchor polling after deployment
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** AAG-031
+
+##### Scope
+- Count pending issuance records before deployment.
+- Observe the first scheduled sweep for Flow API rate limiting and confirm pending anchors reach a final state.
+
+##### Acceptance criteria
+- The pending count is recorded without exposing credential data.
+- The first sweep completes without sustained Flow API errors.
+- Pending anchors advance to a final state, or the backlog size is bounded and documented.
+
+**Evidence:** Not started.
+
 ## AetherAG Client and App Integration
 
 <!-- MILESTONE: APP-001 | module: AetherAG | status: not_started | priority: P1 -->
