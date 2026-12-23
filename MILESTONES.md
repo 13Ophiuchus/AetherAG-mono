@@ -72,7 +72,7 @@ Regenerate: python3 scripts/sync_milestones.py
 **Dependencies:** None
 
 ##### Scope
-- Record who holds each production secret (ES256 signing key, Ed25519 provider key, Flow issuer account key and mnemonic, admin token), the backup holder for each, and where production secrets are stored.
+- Record who holds each production secret (ES256 credential signing key, ES256 service signing key, Ed25519 provider key, Flow issuer account key and mnemonic, admin token), the backup holder for each, and where production secrets are stored.
 - Write the rotation and loss-recovery procedures, including the PROD key-set procedure for the mainnet Flow account.
 
 ##### Acceptance criteria
