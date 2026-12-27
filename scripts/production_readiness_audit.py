@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVER = ROOT / "AetherAG" / "Sources" / "AetherAGMailServer"
+SERVER = ROOT / "AetherAG" / "Sources" / "AgIDMailServer"
 TESTS = ROOT / "AetherAG" / "Tests"
 
 def files_under(*roots: Path) -> list[Path]:

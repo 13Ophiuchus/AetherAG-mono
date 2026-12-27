@@ -12,7 +12,7 @@ RUN swift package resolve
 COPY AetherAG/Sources ./Sources
 COPY AetherAG/Public ./Public
 COPY AetherAG/Tests ./Tests
-RUN swift build -c release --product AetherAGMailServerRun
+RUN swift build -c release --product AgIDMailServerRun
 # Collect every SwiftPM resource bundle; Bundle.module on Linux looks for them beside the executable.
 RUN set -eux; \
     mkdir -p /out/bundles; \
@@ -26,11 +26,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends libssl3 libz-de
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin aether
 COPY --from=builder /usr/lib/swift/linux /usr/lib/swift/linux
-COPY --from=builder /mono/AetherAG/.build/release/AetherAGMailServerRun ./AetherAGMailServerRun
+COPY --from=builder /mono/AetherAG/.build/release/AgIDMailServerRun ./AgIDMailServerRun
 COPY --from=builder /out/bundles/ ./
 COPY --from=builder /mono/AetherAG/Public ./Public
 RUN mkdir -p /app/Resources
 USER 10001:10001
 EXPOSE 8080
-ENTRYPOINT ["./AetherAGMailServerRun"]
+ENTRYPOINT ["./AgIDMailServerRun"]
 CMD ["serve", "--env", "production", "--hostname", "0.0.0.0", "--port", "8080"]

@@ -5,20 +5,20 @@
             "request": "launch",
             "args": [],
             "cwd": "${workspaceFolder:AetherAG-mono}/AetherAG",
-            "name": "Debug AetherAGMailServerRun (AetherAG)",
-            "target": "AetherAGMailServerRun",
+            "name": "Debug AgIDMailServerRun (AetherAG)",
+            "target": "AgIDMailServerRun",
             "configuration": "debug",
-            "preLaunchTask": "swift: Build Debug AetherAGMailServerRun (AetherAG)"
+            "preLaunchTask": "swift: Build Debug AgIDMailServerRun (AetherAG)"
         },
         {
             "type": "swift",
             "request": "launch",
             "args": [],
             "cwd": "${workspaceFolder:AetherAG-mono}/AetherAG",
-            "name": "Release AetherAGMailServerRun (AetherAG)",
-            "target": "AetherAGMailServerRun",
+            "name": "Release AgIDMailServerRun (AetherAG)",
+            "target": "AgIDMailServerRun",
             "configuration": "release",
-            "preLaunchTask": "swift: Build Release AetherAGMailServerRun (AetherAG)"
+            "preLaunchTask": "swift: Build Release AgIDMailServerRun (AetherAG)"
         }
     ]
 }

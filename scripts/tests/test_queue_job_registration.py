@@ -32,7 +32,7 @@ class QueueJobRegistrationTests(unittest.TestCase):
         self.assertEqual(checker.main(["x", "/nonexistent/queue-job-check"]), 1)
 
     def test_repository_registers_every_dispatched_job(self):
-        root = Path(__file__).resolve().parents[2] / "AetherAG" / "Sources" / "AetherAGMailServer"
+        root = Path(__file__).resolve().parents[2] / "AetherAG" / "Sources" / "AgIDMailServer"
         if not root.is_dir():
             self.skipTest("AetherAG submodule not checked out")
         self.assertEqual(checker.find_unregistered(checker.load_sources(root)), {})

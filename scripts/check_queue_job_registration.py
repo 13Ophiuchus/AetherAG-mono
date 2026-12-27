@@ -26,7 +26,7 @@ def load_sources(root):
 
 
 def main(argv):
-    root = argv[1] if len(argv) > 1 else "AetherAG/Sources/AetherAGMailServer"
+    root = argv[1] if len(argv) > 1 else "AetherAG/Sources/AgIDMailServer"
     sources = load_sources(root)
     if not sources:
         print(f"No Swift sources found under {root}", file=sys.stderr)

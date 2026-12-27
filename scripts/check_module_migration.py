@@ -18,20 +18,20 @@ import sys
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 MOVES = [
-    ("Base64URL", "AetherSharedCore", ["AetherAGMailShared", "AetherAGMailServer"]),
-    ("ISO8601Date", "AetherSharedCore", ["AetherAGMailShared"]),
-    ("StringJSONError", "AetherSharedCore", ["AetherAGMailShared"]),
-    ("toJSONDictionary", "AetherSharedCore", ["AetherAGMailShared"]),
-    ("isValidDID", "AetherSharedCore", ["AetherAGMailShared"]),
-    ("isValidEmail", "AetherSharedCore", ["AetherAGMailShared"]),
-    ("DIDDocumentServiceProtocol", "AetherSharedProtocols", ["AetherAGMailShared"]),
-    ("VerifiablePresentation", "AetherSharedIdentity", ["AetherAGMailClientApp"]),
-    ("CiphertextBlobReference", "AetherSharedCore", ["AetherAGMailServer"]),
-    ("ErrorDTO", "AetherSharedCore", ["AetherAGMailShared"]),
-    ("VerificationRequestHandling", "AetherSharedProtocols", ["AetherAGMailServer"]),
-    ("SecureStoring", "AetherSharedProtocols", ["AetherAGMailServer"]),
-    ("JWTSigning", "AetherSharedProtocols", ["AetherAGMailServer"]),
-    ("CredentialIssuing", "AetherSharedProtocols", ["AetherAGMailServer"]),
+    ("Base64URL", "AetherSharedCore", ["AgIDMailShared", "AgIDMailServer"]),
+    ("ISO8601Date", "AetherSharedCore", ["AgIDMailShared"]),
+    ("StringJSONError", "AetherSharedCore", ["AgIDMailShared"]),
+    ("toJSONDictionary", "AetherSharedCore", ["AgIDMailShared"]),
+    ("isValidDID", "AetherSharedCore", ["AgIDMailShared"]),
+    ("isValidEmail", "AetherSharedCore", ["AgIDMailShared"]),
+    ("DIDDocumentServiceProtocol", "AetherSharedProtocols", ["AgIDMailShared"]),
+    ("VerifiablePresentation", "AetherSharedIdentity", ["AgIDMailClientApp"]),
+    ("CiphertextBlobReference", "AetherSharedCore", ["AgIDMailServer"]),
+    ("ErrorDTO", "AetherSharedCore", ["AgIDMailShared"]),
+    ("VerificationRequestHandling", "AetherSharedProtocols", ["AgIDMailServer"]),
+    ("SecureStoring", "AetherSharedProtocols", ["AgIDMailServer"]),
+    ("JWTSigning", "AetherSharedProtocols", ["AgIDMailServer"]),
+    ("CredentialIssuing", "AetherSharedProtocols", ["AgIDMailServer"]),
 ]
 
 SEARCH_ROOTS = [REPO_ROOT / "AetherAG" / "Sources", REPO_ROOT / "AetherShared" / "Sources"]

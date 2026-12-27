@@ -30,7 +30,7 @@ export FLOW_CHAIN_ID='testnet'
 export JWT_HS256_SECRET='test-secret'
 export JWT_CURRENT_KID='v1'
 
-swift run --package-path AetherAG AetherAGMailServerRun >"$server_log" 2>&1 &
+swift run --package-path AetherAG AgIDMailServerRun >"$server_log" 2>&1 &
 server_pid="$!"
 printf '%s\n' "$server_pid" > "$pid_file"
 

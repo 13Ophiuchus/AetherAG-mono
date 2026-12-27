@@ -8,8 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		42C6E53C99DEBB77E617C806 /* AetherAGMailClientAppShellApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC436C1060BA9602E6B8CEF /* AetherAGMailClientAppShellApp.swift */; };
-		53977301E640D30FF67E0058 /* AetherAGMailClientApp in Frameworks */ = {isa = PBXBuildFile; productRef = 3F28FA61958209A3B683CC9F /* AetherAGMailClientApp */; };
-		7AEFBE181D99AE9AC9002C74 /* AetherAGMailClientCore in Frameworks */ = {isa = PBXBuildFile; productRef = EBD96237707147E798FC9803 /* AetherAGMailClientCore */; };
+		53977301E640D30FF67E0058 /* AgIDMailClientApp in Frameworks */ = {isa = PBXBuildFile; productRef = 3F28FA61958209A3B683CC9F /* AgIDMailClientApp */; };
+		7AEFBE181D99AE9AC9002C74 /* AgIDMailClientCore in Frameworks */ = {isa = PBXBuildFile; productRef = EBD96237707147E798FC9803 /* AgIDMailClientCore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,8 +23,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				53977301E640D30FF67E0058 /* AetherAGMailClientApp in Frameworks */,
-				7AEFBE181D99AE9AC9002C74 /* AetherAGMailClientCore in Frameworks */,
+				53977301E640D30FF67E0058 /* AgIDMailClientApp in Frameworks */,
+				7AEFBE181D99AE9AC9002C74 /* AgIDMailClientCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -81,8 +81,8 @@
 			);
 			name = AetherAGMailClientAppShell;
 			packageProductDependencies = (
-				3F28FA61958209A3B683CC9F /* AetherAGMailClientApp */,
-				EBD96237707147E798FC9803 /* AetherAGMailClientCore */,
+				3F28FA61958209A3B683CC9F /* AgIDMailClientApp */,
+				EBD96237707147E798FC9803 /* AgIDMailClientCore */,
 			);
 			productName = AetherAGMailClientAppShell;
 			productReference = 4DC17D2451A1D14D6981BB84 /* AetherAGMailClientAppShell.app */;
@@ -319,13 +319,13 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		3F28FA61958209A3B683CC9F /* AetherAGMailClientApp */ = {
+		3F28FA61958209A3B683CC9F /* AgIDMailClientApp */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = AetherAGMailClientApp;
+			productName = AgIDMailClientApp;
 		};
-		EBD96237707147E798FC9803 /* AetherAGMailClientCore */ = {
+		EBD96237707147E798FC9803 /* AgIDMailClientCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = AetherAGMailClientCore;
+			productName = AgIDMailClientCore;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

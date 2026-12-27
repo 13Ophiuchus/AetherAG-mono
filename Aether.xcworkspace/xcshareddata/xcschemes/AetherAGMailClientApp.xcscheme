@@ -15,9 +15,9 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "AetherAGMailClientApp"
-               BuildableName = "AetherAGMailClientApp"
-               BlueprintName = "AetherAGMailClientApp"
+               BlueprintIdentifier = "AgIDMailClientApp"
+               BuildableName = "AgIDMailClientApp"
+               BlueprintName = "AgIDMailClientApp"
                ReferencedContainer = "container:AetherAG">
             </BuildableReference>
          </BuildActionEntry>
@@ -35,9 +35,9 @@
             parallelizable = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "AetherAGMailClientAppTests"
-               BuildableName = "AetherAGMailClientAppTests"
-               BlueprintName = "AetherAGMailClientAppTests"
+               BlueprintIdentifier = "AgIDMailClientAppTests"
+               BuildableName = "AgIDMailClientAppTests"
+               BlueprintName = "AgIDMailClientAppTests"
                ReferencedContainer = "container:AetherAG">
             </BuildableReference>
          </TestableReference>
