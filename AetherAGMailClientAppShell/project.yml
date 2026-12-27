@@ -26,9 +26,9 @@ targets:
         IPHONEOS_DEPLOYMENT_TARGET: "17.0"
     dependencies:
       - package: AetherAG
-        product: AetherAGMailClientApp
+        product: AgIDMailClientApp
       - package: AetherAG
-        product: AetherAGMailClientCore
+        product: AgIDMailClientCore
 
 schemes:
   AetherAGMailClientAppShell:

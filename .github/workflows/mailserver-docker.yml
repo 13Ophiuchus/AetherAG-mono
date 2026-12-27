@@ -98,7 +98,7 @@ jobs:
 
           # Prove the runtime image carries the SwiftPM resource bundle and serves the well-known endpoints.
           verify_runtime() {
-            docker exec "$server" test -d /app/AetherAG_AetherAGMailServer.bundle \
+            docker exec "$server" test -d /app/AgID_AgIDMailServer.bundle \
               && curl --fail --silent --show-error http://127.0.0.1:8080/.well-known/openid-credential-issuer > /dev/null \
               && curl --fail --silent --show-error http://127.0.0.1:8080/.well-known/jwks.json > /dev/null
           }

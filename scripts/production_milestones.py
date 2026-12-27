@@ -111,7 +111,7 @@ MILESTONES: list[dict[str, Any]] = [
         "checks": [
             {
                 "type": "required_file",
-                "path": "Sources/AetherAGMailServer/Middleware/OID4VCIRateLimitMiddleware.swift",
+                "path": "Sources/AgIDMailServer/Middleware/OID4VCIRateLimitMiddleware.swift",
                 "description": "OID4VCI rate-limit middleware must exist.",
             },
             {
