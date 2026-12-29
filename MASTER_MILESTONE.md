@@ -228,6 +228,43 @@
 
 **Evidence:** Not started.
 
+<!-- MILESTONE: AGW-009 | module: AGWallet | status: done | priority: P0 -->
+#### AGW-009 — Keep raw key material out of the Secure Enclave store
+
+**Status:** done
+**Priority:** P0
+**Dependencies:** None
+
+##### Scope
+- Remove Secure Enclave routing from `KeychainKeyStorageProvider`; raw secret bytes (master key, Flow address) are stored only through the Keychain path with `userPresence` access control.
+- Add an interactive, entitlement-gated regression test (`AG_KEYCHAIN_TESTS=1`).
+
+##### Acceptance criteria
+- `storeKey(_:for:requiresBiometrics:)` never passes raw key bytes to the Secure Enclave store.
+- A key stored with `requiresBiometrics: true` can be retrieved (interactive test in an entitled host).
+- `swift test` passes in `AGWallet`.
+
+**Evidence:** Completed 2026-12-29T02:55:00Z. 2026-12-28: removed Secure Enclave routing from KeychainKeyStorageProvider (AetherAG-mono#78). Probe showed the old path stored nothing (lookup returned errSecItemNotFound, -25300). Full AGWallet suite passed (121 tests); PR CI green on rerun. Interactive keychain test is gated and needs an entitled host.
+
+<!-- MILESTONE: AGW-010 | module: AGWallet | status: not_started | priority: P1 -->
+#### AGW-010 — Enclave-backed P-256 signing key
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** AGW-009
+
+##### Scope
+- Add an enclave-backed P-256 key type generated inside the Secure Enclave (CryptoKit `SecureEnclave.P256`), persisted only as its opaque data representation; private key material never leaves the enclave.
+- Sign through `KeyManagerActor` and expose the public key for registration as a Flow account key (ECDSA_P256).
+
+##### Acceptance criteria
+- A signature produced by the enclave key verifies with the exported public key.
+- When the Secure Enclave is unavailable the API throws an explicit error; there is no silent software fallback.
+- Unit tests cover the unavailable-enclave path; hardware signing tests are gated to an entitled device.
+- `swift test` passes in `AGWallet`.
+
+**Evidence:** Not started.
+
 ## AetherAG Server and Identity
 
 ### Presentation and Revocation

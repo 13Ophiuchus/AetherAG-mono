@@ -51,43 +51,34 @@ private extension KeyStorageProviding {
 #if canImport(Security) && canImport(LocalAuthentication)
     // Production storage provider backed by Secure Enclave (when available) and Keychain.
     public final class KeychainKeyStorageProvider: KeyStorageProviding, @unchecked Sendable {
-        private let secureEnclaveManager = KeyManagerSecureEnclaveStore()
         private let keychainManager = KeyManagerKeychainStore()
 
         public init() {}
 
+        // Keys here are raw secret bytes, which the Secure Enclave cannot import or hold.
+        // The enclave is used only for keys generated inside it (the enclave signing key type).
         public func storeKey(_ key: Data, for identifier: String, requiresBiometrics: Bool) throws {
-            if secureEnclaveManager.isAvailable, requiresBiometrics {
-                try secureEnclaveManager.storeKey(key, with: identifier)
-            } else {
-                let context = LAContext()
-                var error: NSError?
+            let context = LAContext()
+            var error: NSError?
 
-                if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
-                    let accessControl = SecAccessControlCreateWithFlags(
-                        kCFAllocatorDefault,
-                        kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
-                        .userPresence,
-                        nil
-                    )!
-                    try keychainManager.store(key, with: identifier, accessControl: accessControl)
-                } else {
-                    try keychainManager.store(key, with: identifier)
-                }
+            if context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) {
+                let accessControl = SecAccessControlCreateWithFlags(
+                    kCFAllocatorDefault,
+                    kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
+                    .userPresence,
+                    nil
+                )!
+                try keychainManager.store(key, with: identifier, accessControl: accessControl)
+            } else {
+                try keychainManager.store(key, with: identifier)
             }
         }
 
         public func retrieveKey(for identifier: String) throws -> Data? {
-            if secureEnclaveManager.isAvailable, secureEnclaveManager.keyExists(with: identifier) {
-                return try secureEnclaveManager.retrieveKey(with: identifier)
-            }
-            return try keychainManager.retrieve(with: identifier)
+            try keychainManager.retrieve(with: identifier)
         }
 
         public func deleteKey(for identifier: String) throws {
-            if secureEnclaveManager.isAvailable, secureEnclaveManager.keyExists(with: identifier) {
-                try secureEnclaveManager.deleteKey(with: identifier)
-            }
             try keychainManager.delete(with: identifier)
         }
     }
