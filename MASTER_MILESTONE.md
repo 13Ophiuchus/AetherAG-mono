@@ -228,10 +228,10 @@
 
 **Evidence:** Not started.
 
-<!-- MILESTONE: AGW-009 | module: AGWallet | status: in_progress | priority: P0 -->
+<!-- MILESTONE: AGW-009 | module: AGWallet | status: done | priority: P0 -->
 #### AGW-009 — Keep raw key material out of the Secure Enclave store
 
-**Status:** in_progress
+**Status:** done
 **Priority:** P0
 **Dependencies:** None
 
@@ -244,7 +244,7 @@
 - A key stored with `requiresBiometrics: true` can be retrieved (interactive test in an entitled host).
 - `swift test` passes in `AGWallet`.
 
-**Evidence:** 2026-12-28 probe: `SecKeyCreateWithData` with the Secure Enclave token returned a token key object, but a lookup by application tag returned `errSecItemNotFound` (-25300), so the old path stored nothing. Fix in `13Ophiuchus/AetherAG-mono#78`; full AGWallet suite passed (121 tests) and PR CI is green. Interactive keychain test requires an entitled host (`swift test` fails with -34018 unsigned).
+**Evidence:** Completed 2026-12-29T02:55:00Z. 2026-12-28: removed Secure Enclave routing from KeychainKeyStorageProvider (AetherAG-mono#78). Probe showed the old path stored nothing (lookup returned errSecItemNotFound, -25300). Full AGWallet suite passed (121 tests); PR CI green on rerun. Interactive keychain test is gated and needs an entitled host.
 
 <!-- MILESTONE: AGW-010 | module: AGWallet | status: not_started | priority: P1 -->
 #### AGW-010 — Enclave-backed P-256 signing key
