@@ -11,9 +11,9 @@ Regenerate: python3 scripts/sync_milestones.py
 ## Status
 
 - Done: 2
-- In progress: 0
+- In progress: 1
 - Blocked: 0
-- Not started: 6
+- Not started: 7
 
 ## Tasks
 
@@ -193,5 +193,48 @@ Regenerate: python3 scripts/sync_milestones.py
 - A flag cannot be enabled until the legal review recorded under GOV-002 covers that stream.
 - Mocked tests cover success, partner error, timeout and quote-expiry paths.
 - Users see the partner and the fee before confirming.
+
+**Evidence:** Not started.
+
+<!-- Source task: AGW-009 -->
+### AGW-009 — Keep raw key material out of the Secure Enclave store
+
+- **Status:** `in_progress`
+- **Priority:** `P0`
+
+**Status:** in_progress
+**Priority:** P0
+**Dependencies:** None
+
+##### Scope
+- Remove Secure Enclave routing from `KeychainKeyStorageProvider`; raw secret bytes (master key, Flow address) are stored only through the Keychain path with `userPresence` access control.
+- Add an interactive, entitlement-gated regression test (`AG_KEYCHAIN_TESTS=1`).
+
+##### Acceptance criteria
+- `storeKey(_:for:requiresBiometrics:)` never passes raw key bytes to the Secure Enclave store.
+- A key stored with `requiresBiometrics: true` can be retrieved (interactive test in an entitled host).
+- `swift test` passes in `AGWallet`.
+
+**Evidence:** 2026-12-28 probe: `SecKeyCreateWithData` with the Secure Enclave token returned a token key object, but a lookup by application tag returned `errSecItemNotFound` (-25300), so the old path stored nothing. Fix in `13Ophiuchus/AetherAG-mono#78`; full AGWallet suite passed (121 tests) and PR CI is green. Interactive keychain test requires an entitled host (`swift test` fails with -34018 unsigned).
+
+<!-- Source task: AGW-010 -->
+### AGW-010 — Enclave-backed P-256 signing key
+
+- **Status:** `not_started`
+- **Priority:** `P1`
+
+**Status:** not_started
+**Priority:** P1
+**Dependencies:** AGW-009
+
+##### Scope
+- Add an enclave-backed P-256 key type generated inside the Secure Enclave (CryptoKit `SecureEnclave.P256`), persisted only as its opaque data representation; private key material never leaves the enclave.
+- Sign through `KeyManagerActor` and expose the public key for registration as a Flow account key (ECDSA_P256).
+
+##### Acceptance criteria
+- A signature produced by the enclave key verifies with the exported public key.
+- When the Secure Enclave is unavailable the API throws an explicit error; there is no silent software fallback.
+- Unit tests cover the unavailable-enclave path; hardware signing tests are gated to an entitled device.
+- `swift test` passes in `AGWallet`.
 
 **Evidence:** Not started.
