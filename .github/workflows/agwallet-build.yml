@@ -5,6 +5,7 @@ permissions:
 
 on:
   push:
+    branches: [main, develop]
     paths:
       - 'AGWallet/**'
       - '.github/workflows/agwallet-build.yml'
@@ -12,6 +13,10 @@ on:
     paths:
       - 'AGWallet/**'
       - '.github/workflows/agwallet-build.yml'
+
+concurrency:
+  group: agwallet-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-test:
