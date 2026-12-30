@@ -10,7 +10,7 @@ on:
 
 jobs:
   guardrail:
-    runs-on: ${{ fromJSON(vars.MACOS_RUNNER_LABELS || \'"xcode-27"\') }}
+    runs-on: ${{ fromJSON(vars.MACOS_RUNNER_LABELS || '"xcode-27"') }}
     steps:
       - uses: actions/checkout@v4
         with:

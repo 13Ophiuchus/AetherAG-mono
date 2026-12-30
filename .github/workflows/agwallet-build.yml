@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   build-and-test:
-    runs-on: ${{ fromJSON(vars.MACOS_RUNNER_LABELS || \'"xcode-27"\') }}
+    runs-on: ${{ fromJSON(vars.MACOS_RUNNER_LABELS || '"xcode-27"') }}
     defaults:
       run:
         working-directory: AGWallet
