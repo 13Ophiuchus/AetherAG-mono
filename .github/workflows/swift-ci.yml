@@ -50,8 +50,7 @@ jobs:
   # ─────────────────────────────────────────────────────────────────
   agwallet:
     name: AGWallet · Build & Test
-    runs-on: xcode-27
-
+    runs-on: ${{ fromJSON(vars.MACOS_RUNNER_LABELS || \'"xcode-27"\') }}
     permissions:
       checks: write
       pull-requests: write
@@ -521,7 +520,7 @@ jobs:
 
   aether-macos:
     name: AetherAG · macOS Build & Test
-    runs-on: xcode-27
+    runs-on: ${{ fromJSON(vars.MACOS_RUNNER_LABELS || \'"xcode-27"\') }}
     needs: agwallet
 
     permissions:
